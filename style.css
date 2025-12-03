@@ -1,0 +1,129 @@
+/* General */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #6ba1ff, #b8e1ff);
+    color: #333;
+}
+
+header {
+    text-align: center;
+    padding: 30px 20px;
+    color: white;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+header p {
+    margin-top: 8px;
+    font-size: 1rem;
+}
+
+/* Contenedor principal */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+    gap: 25px;
+}
+
+/* Módulo */
+.modulo {
+    width: 95%;
+    max-width: 900px;
+    background: white;
+    border-radius: 12px;
+    padding: 15px 15px 20px 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    animation: fadeIn 0.5s ease;
+}
+
+.modulo h2 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    color: #2f72ff;
+    font-size: 1.3rem;
+}
+
+/* Carrusel horizontal */
+.carrusel {
+    display: flex;
+    overflow-x: auto;
+    gap: 10px;
+    padding-bottom: 5px;
+    scroll-behavior: smooth;
+}
+
+.carrusel::-webkit-scrollbar {
+    height: 6px;
+}
+
+.carrusel::-webkit-scrollbar-thumb {
+    background: #2f72ff;
+    border-radius: 4px;
+}
+
+.carrusel::-webkit-scrollbar-track {
+    background: #e0eaff;
+    border-radius: 4px;
+}
+
+/* Tarjeta */
+.tarjeta {
+    min-width: 120px; /* más compacta */
+    max-width: 130px;
+    background: #f4f8ff;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.tarjeta:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+}
+
+/* Imagen de miniatura */
+.tarjeta img {
+    width: 100%;
+    height: 70px; /* altura reducida */
+    object-fit: cover;
+    display: block;
+}
+
+/* Texto de la clase */
+.tarjeta p {
+    margin: 5px 0;
+    font-weight: bold;
+    color: #2f72ff;
+    font-size: 0.75rem;
+}
+
+/* Animación de entrada */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .tarjeta {
+        min-width: 100px;
+        max-width: 110px;
+    }
+
+    .tarjeta img {
+        height: 60px;
+    }
+
+    .tarjeta p {
+        font-size: 0.7rem;
+    }
+}
